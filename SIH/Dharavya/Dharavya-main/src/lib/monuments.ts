@@ -1,0 +1,219 @@
+import { PlaceHolderImages } from "./placeholder-images";
+
+export type Monument = {
+  id: string;
+  name: string;
+  summary: string;
+  history: string;
+  architecture: string;
+  funFacts: string;
+  location: {
+    lat: number;
+    lng: number;
+  };
+  modelPath: string;
+  image: {
+    url: string;
+    hint: string;
+  };
+  multilingual: {
+    [key: string]: {
+      name: string;
+      summary: string;
+      history: string;
+      architecture: string;
+      funFacts: string;
+    };
+  };
+};
+
+const findImage = (id: string) => {
+  const img = PlaceHolderImages.find((p) => p.id === id);
+  return {
+    url: img?.imageUrl || "https://picsum.photos/seed/default/600/400",
+    hint: img?.imageHint || "monument",
+  };
+};
+
+export const monuments: Monument[] = [
+  {
+    id: "konark-sun-temple",
+    name: "Konark Sun Temple",
+    summary: "A 13th-century Sun temple at Konark, Odisha, designed as a colossal chariot of the Sun God with twelve pairs of intricately carved wheels.",
+    history:
+      "Built in the 13th century by King Narasimhadeva I of the Eastern Ganga dynasty, the Konark Sun Temple once featured a towering shikhara that likely collapsed in the 19th century. Recognized as a UNESCO World Heritage Site, the temple is famed for its detailed stone carvings and astronomical symbolism, serving as a testament to Kalinga architecture.",
+    architecture:
+      "The temple is conceived as a colossal stone chariot drawn by seven horses, with twelve pairs of stone wheels, each around 3 meters high, acting as sundials. It exemplifies Kalinga style with its ornate walls depicting deities, musicians, dancers, flora, fauna, and daily life scenes. The alignment of the temple captures the first rays of the sunrise at certain times of the year.",
+    funFacts: "The wheels of the temple are functional sundials; time can be calculated by the shadow cast by the spokes. The magnet and iron plates once used in the structure are part of many legends about a floating idol.",
+    location: { lat: 19.8876, lng: 86.0945 },
+    modelPath: "/models/konark_model_compressed.glb",
+    image: findImage("monument-konark-sun-temple"),
+    multilingual: {
+      hi: {
+        name: "कोणार्क सूर्य मंदिर",
+        summary: "ओडिशा के कोणार्क में स्थित 13वीं शताब्दी का सूर्य मंदिर, सूर्यदेव के रथ के रूप में निर्मित।",
+        history: "13वीं शताब्दी में पूर्वी गंगा वंश के राजा नरसिंहदेव प्रथम द्वारा निर्मित। इसकी ऊँची शिखर संभवतः 19वीं सदी में गिर गई। यूनेस्को विश्व धरोहर स्थल।",
+        architecture: "मंदिर सात घोड़ों द्वारा खींचे जा रहे विशाल पत्थर के रथ के रूप में है, जिसमें 12 जोड़ी पहिए हैं जो धूपघड़ी के रूप में कार्य करते हैं।",
+        funFacts: "पहियों से समय का अनुमान लगाया जा सकता है। चुंबक और लोहे की प्लेटों से जुड़े कई लोककथाएं हैं।",
+      },
+    },
+  },
+  {
+    id: "taj-mahal",
+    name: "Taj Mahal",
+    summary:
+      "An ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra. It is a symbol of eternal love.",
+    history:
+      "Commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, it also houses the tomb of Shah Jahan himself. The construction project took around 22 years to complete, involving thousands of artisans and craftsmen. It is a testament to the emperor's eternal love for his wife and remains one of the most iconic symbols of India. The Taj Mahal was designated as a UNESCO World Heritage Site in 1983 for being 'the jewel of Muslim art in India and one of the universally admired masterpieces of the world's heritage'. The architectural style is a symmetrical building with an iwan (an arch-shaped doorway) topped by a large dome and finial. The building material used is brick-in-lime mortar veneered with red sandstone and marble and inlay work of precious/semi-precious stones. The main tomb was completed in 1643 and the surrounding buildings and garden were finished about 5 years later.",
+    architecture:
+      "The Taj Mahal is the pinnacle of Mughal architecture, blending Indian, Persian, and Islamic styles. The mausoleum is built of white marble that seems to change color depending on the daylight. The complex is perfectly symmetrical, with the tomb at its center, flanked by four minarets. The main dome is surrounded by four smaller domes and the interior is richly decorated with inlaid precious stones, using a technique known as pietra dura. The entire complex is set around a large charbagh (a four-part garden). The tomb is the central focus of the entire complex of the Taj Mahal. It is a large, white marble structure standing on a square plinth and consists of a symmetrical building with an iwan (an arch-shaped doorway) topped by a large dome and finial. Like most Mughal tombs, the basic elements are Persian in origin.",
+    funFacts: "The colour of the Taj Mahal appears to change depending on the time of day and whether there's a moon at night. Over 1,000 elephants were used to transport building materials during its construction. The four minarets are slightly tilted outwards to protect the main tomb in case of an earthquake. A second, black marble Taj Mahal was planned by Shah Jahan across the river, but was never built. The inscriptions from the Quran on the walls change in size to ensure they look consistent from a distance. More than 20,000 workers from all over Asia and Europe were employed to build the monument. The architect of the Taj Mahal is not definitively known, but Ustad Ahmed Lahori is often credited.",
+    location: { lat: 27.1751, lng: 78.0421 },
+    modelPath: "/models/taj_mahal-v1.glb",
+    image: findImage("monument-taj-mahal"),
+    multilingual: {
+      hi: {
+        name: "ताज महल",
+        summary: "आगरा शहर में यमुना नदी के दक्षिणी तट पर एक हाथीदांत-सफेद संगमरमर का मकबरा।",
+        history: "1632 में मुगल सम्राट शाहजहाँ द्वारा अपनी पसंदीदा पत्नी मुमताज महल के मकबरे के लिए बनवाया गया था। निर्माण परियोजना को पूरा होने में लगभग 22 साल लगे, जिसमें हजारों कारीगर और शिल्पकार शामिल थे। यह सम्राट के अपनी पत्नी के प्रति शाश्वत प्रेम का प्रमाण है।",
+        architecture: "ताजमहल मुगल वास्तुकला का शिखर है, जिसमें भारतीय, फारसी और इस्लामी शैलियों का मिश्रण है। मकबरा सफेद संगमरमर से बना है जो दिन के उजाले के आधार पर रंग बदलता प्रतीत होता है। यह परिसर पूरी तरह से सममित है, जिसके केंद्र में मकबरा है, जिसके चारों ओर चार मीनारें हैं।",
+        funFacts: "ताजमहल का रंग दिन के समय और रात में चाँद होने या न होने के आधार पर बदलता प्रतीत होता है। इसके निर्माण के दौरान निर्माण सामग्री के परिवहन के लिए 1,000 से अधिक हाथियों का उपयोग किया गया था। भूकंप की स्थिति में मुख्य मकबरे की सुरक्षा के लिए चारों मीनारें थोड़ी बाहर की ओर झुकी हुई हैं।",
+      },
+    },
+  },
+  {
+    id: "lotus-temple",
+    name: "Lotus Temple",
+    summary: "A Baháʼí House of Worship that was dedicated in December 1986. Notable for its flowerlike shape, it has become a prominent attraction in Delhi.",
+    history:
+      "Designed by Iranian architect Fariborz Sahba and completed in 1986. The land for the temple was purchased with funds donated by Ardishír Rustampúr of Hyderabad. Since its inauguration, it has become one of the most visited buildings in the world, attracting millions of people from all faiths and backgrounds. It has won numerous architectural awards for its unique design and has been featured in many publications and films. The temple was consecrated and opened to the public in December 1986. The site is in the village of Bahapur in New Delhi, National Capital Territory of Delhi.",
+    architecture:
+      "The building is composed of 27 free-standing marble-clad 'petals' arranged in clusters of three to form nine sides, creating a lotus flower shape. The nine doors of the Lotus Temple open onto a central hall, capable of holding up to 2,500 people. The structure is surrounded by nine ponds and gardens, which help ventilate the building and maintain a serene atmosphere. The use of natural light is a key feature of its design. The structure is made of white marble from Penteli mountain in Greece, the very same from which many ancient monuments and other Baháʼí Houses of Worship are built.",
+    funFacts: "The Lotus Temple is open to all, regardless of religion or any other qualification. It's one of only seven major Baháʼí temples in the world. The number nine is significant in the Baháʼí faith, representing completeness and perfection, which is reflected in the temple's nine sides and ponds. The marble for the temple was sourced from the same quarries in Greece as the ancient Parthenon. There are no sermons or ritualistic ceremonies practiced inside. The chief architect, Fariborz Sahba, took 10 years to design the temple. The temple property covers 26 acres.",
+    location: { lat: 28.5535, lng: 77.2588 },
+    modelPath: "/models/lotus_temple-v1.glb",
+    image: findImage("monument-lotus-temple"),
+    multilingual: {
+      hi: {
+        name: "कमल मंदिर",
+        summary: "एक बहाई उपासना मंदिर जो दिसंबर 1986 में समर्पित किया गया था। यह अपने फूल जैसे आकार के लिए प्रसिद्ध है।",
+        history: "ईरानी वास्तुकार फ़रीबोर्ज़ सहबा द्वारा डिज़ाइन किया गया और 1986 में पूरा हुआ। अपने उद्घाटन के बाद से, यह दुनिया में सबसे अधिक देखी जाने वाली इमारतों में से एक बन गया है, जो सभी धर्मों और पृष्ठभूमियों के लाखों लोगों को आकर्षित करता है। इसने अपने अनूठे डिज़ाइन के लिए कई वास्तुशिल्प पुरस्कार जीते हैं।",
+        architecture: "यह इमारत 27 स्वतंत्र संगमरमर से ढकी 'पंखुड़ियों' से बनी है, जो तीन के समूहों में व्यवस्थित होकर नौ भुजाएँ बनाती हैं। कमल मंदिर के नौ दरवाजे एक केंद्रीय हॉल में खुलते हैं, जिसमें 2,500 लोग बैठ सकते हैं। यह संरचना नौ तालाबों और बगीचों से घिरी हुई है।",
+        funFacts: "कमल मंदिर धर्म या किसी अन्य योग्यता की परवाह किए बिना सभी के लिए खुला है। यह दुनिया के केवल सात प्रमुख बहाई मंदिरों में से एक है। बहाई धर्म में नौ नंबर का बहुत महत्व है, जो पूर्णता और सिद्धता का प्रतिनिधित्व करता है, जो मंदिर के नौ पक्षों और तालाबों में परिलक्षित होता है।",
+      },
+    },
+  },
+  {
+    id: "charminar",
+    name: "Charminar",
+    summary: "A monument and mosque located in Hyderabad, Telangana, India. Constructed in 1591, it is a global icon of Hyderabad.",
+    history: "Built in 1591 by Muhammad Quli Qutb Shah, the fifth ruler of the Qutb Shahi dynasty. He built the monument to celebrate the end of a deadly plague and prayed for the end of the epidemic. The city of Hyderabad was designed around the Charminar, with the monument at its center, marking the intersection of the historical trade routes. The construction was completed in 1592. The monument is located on the east bank of Musi river. To the west lies the Laad Bazaar, and to the southwest lies the richly ornamented granite Makkah Masjid.",
+    architecture:
+      "An exquisite example of Indo-Islamic architecture with Persian influences. The structure is made of granite and lime-mortar. It is a square structure with each side 20 meters long, with four grand arches each facing a fundamental direction. At each corner stands an exquisitely shaped minaret, 56 meters high, with a double balcony. Each minaret has 149 winding steps leading to the top. The Charminar is a square structure with each side 20 meters (approximately 66 feet) long, with four grand arches each facing a fundamental point that opens into four streets. At each corner stands an exquisitely shaped minaret, 56 meters (approximately 184 feet) high, with a double balcony. The minarets are crowned with a bulbous dome with dainty, petal-like designs at the base.",
+    funFacts: "The number four is said to be heavily featured in the design of Charminar, as it was built to commemorate the fourth Caliph of Islam. There is a secret tunnel from Charminar to Golconda Fort, built as an escape route for the royal family in times of siege, though its existence is debated. The clock on the Charminar was added in 1889. There is a mosque on the top floor of the structure, which is the oldest in Hyderabad. The monument is said to have been built at the very center of the city, at the intersection of the historical trade routes that connect the markets of Golconda with the port city of Machilipatnam.",
+    location: { lat: 17.3616, lng: 78.4747 },
+    modelPath: "/models/charminar-v1.glb",
+    image: findImage("monument-charminar"),
+    multilingual: {
+      hi: {
+        name: "चारमीनार",
+        summary: "भारत के तेलंगाना के हैदराबाद में स्थित एक स्मारक और मस्जिद। 1591 में निर्मित।",
+        history: "1591 में कुतुब शाही वंश के पांचवें शासक मुहम्मद कुली कुतुब शाह द्वारा निर्मित। उन्होंने एक घातक प्लेग के अंत का जश्न मनाने के लिए स्मारक का निर्माण किया और महामारी के अंत के लिए प्रार्थना की। हैदराबाद शहर को चारमीनार के चारों ओर डिजाइन किया गया था।",
+        architecture: "फारसी प्रभावों के साथ इंडो-इस्लामिक वास्तुकला का एक उत्कृष्ट उदाहरण। यह संरचना ग्रेनाइट और चूने-मोर्टार से बनी है। यह एक वर्गाकार संरचना है जिसकी प्रत्येक भुजा 20 मीटर लंबी है, जिसमें चार भव्य मेहराब हैं जो प्रत्येक एक मौलिक दिशा का सामना करते हैं। प्रत्येक कोने पर एक उत्कृष्ट आकार की मीनार है, जो 56 मीटर ऊंची है।",
+        funFacts: "कहा जाता है कि चारमीनार के डिजाइन में चार नंबर को बहुत महत्व दिया गया है, क्योंकि इसे इस्लाम के चौथे खलीफा की याद में बनाया गया था। चारमीनार से गोलकोंडा किले तक एक गुप्त सुरंग है, जिसे घेराबंदी के समय शाही परिवार के लिए भागने के मार्ग के रूप में बनाया गया था। चारमीनार पर घड़ी 1889 में जोड़ी गई थी।",
+      },
+    },
+  },
+  {
+    id: "hampi-chariot",
+    name: "Hampi Chariot",
+    summary: "A stone chariot located in the Vittala Temple complex in Hampi, a UNESCO World Heritage Site in Karnataka. It is an iconic symbol of Hampi.",
+    history: "Built in the 16th century during the reign of King Krishnadevaraya of the Vijayanagara Empire. The Vittala Temple is dedicated to Lord Vishnu, and the chariot is a shrine to Garuda, the eagle mount of Vishnu. Hampi itself was the prosperous capital of the Vijayanagara Empire and a major center of trade and culture, before it was pillaged and abandoned in 1565 by the Deccan sultanates. The ruins of Hampi are a UNESCO World Heritage Site. The temple was built in the 15th century, during the reign of King Devaraya II, one of the rulers of the Vijayanagara Empire.",
+    architecture: "It is a monolithic sculpture, meaning it was carved from a single piece of granite, though it appears to be constructed from multiple parts. The chariot is considered one of the most stunning examples of Dravidian architecture. The intricate carvings depict mythological scenes, floral motifs, and battle scenes. The craftsmanship is so fine that the joints in the stone are barely visible, giving it a seamless appearance. The chariot is actually a shrine, dedicated to Garuda, the official vehicle of Lord Vishnu. The base on which the chariot rests is a rectangular platform with carvings of the mythical battle scenes.",
+    funFacts: "The wheels of the chariot were once capable of revolving, and visitors could actually turn them. Today, they have been cemented to avoid damage. The chariot is one of only three stone chariots in India, the others being in Konark, Odisha, and Mahabalipuram, Tamil Nadu. The chariot is featured on the Indian 50 rupee banknote. Hampi is also known as the 'city of ruins' and is a vast open-air museum with over 1,600 surviving remains. The Vittala Temple complex also features 'musical pillars' that produce musical notes when tapped.",
+    location: { lat: 15.3350, lng: 76.4600 },
+    modelPath: "/models/hampi_chariot_-_momento_of_honor-v1.glb",
+    image: findImage("monument-hampi-chariot"),
+    multilingual: {
+      hi: {
+        name: "हम्पी रथ",
+        summary: "हम्पी में विट्ठल मंदिर परिसर में स्थित एक पत्थर का रथ, जो एक यूनेस्को विश्व धरोहर स्थल है।",
+        history: "16वीं शताब्दी में विजयनगर साम्राज्य के राजा कृष्णदेवराय के शासनकाल के दौरान निर्मित। विट्ठल मंदिर भगवान विष्णु को समर्पित है, और रथ विष्णु के गरुड़ वाहन का एक मंदिर है। हम्पी स्वयं विजयनगर साम्राज्य की राजधानी और व्यापार का एक प्रमुख केंद्र था।",
+        architecture: "यह एक अखंड मूर्ति है, जिसका अर्थ है कि इसे ग्रेनाइट के एक ही टुकड़े से उकेरा गया था। रथ को द्रविड़ वास्तुकला के सबसे आश्चर्यजनक उदाहरणों में से एक माना जाता है। जटिल नक्काशी पौराणिक दृश्यों और आकृतियों को दर्शाती है। शिल्प कौशल इतना बढ़िया है कि पत्थर के जोड़ मुश्किल से दिखाई देते हैं।",
+        funFacts: "रथ के पहिये कभी घूमने में सक्षम थे, और आगंतुक वास्तव में उन्हें घुमा सकते थे। आज, क्षति से बचने के लिए उन्हें सीमेंट कर दिया गया है। यह रथ भारत के केवल तीन पत्थर के रथों में से एक है, अन्य कोणार्क, ओडिशा और महाबलीपुरम, तमिलनाडु में हैं। हम्पी को 'खंडहरों का शहर' भी कहा जाता है।",
+      },
+    },
+  },
+  {
+    id: "adalaj-rudabai-vav",
+    name: "Adalaj Rudabai Vav",
+    summary: "A stepwell in the village of Adalaj, close to Ahmedabad city and in Gandhinagar district in the Indian state of Gujarat.",
+    history: "The stepwell was built in 1498 in the memory of Rana Veer Singh, by his wife Queen Rudabai.",
+    architecture: "It is an example of Indian architecture, with intricate carvings and five stories deep.",
+    funFacts: "It is one of the most beautiful stepwells in India.",
+    location: { lat: 23.1673, lng: 72.5796 },
+    modelPath: "/models/adalaj_rudabai_vav-v1.glb",
+    image: findImage("monument-adalaj-rudabai-vav"),
+    multilingual: { hi: { name: "अडलाज रुदाबाई वाव", summary: "अहमदाबाद शहर के पास, गुजरात राज्य के गांधीनगर जिले में, अडलाज गाँव में एक बावड़ी।", history: "बावड़ी का निर्माण 1498 में राणा वीर सिंह की पत्नी रानी रुदाबाई ने उनकी याद में करवाया था।", architecture: "यह भारतीय वास्तुकला का एक उदाहरण है, जिसमें जटिल नक्काशी और पांच मंजिलें हैं।", funFacts: "यह भारत की सबसे खूबसूरत बावड़ियों में से एक है।" } },
+  },
+  {
+    id: "adalaj-stepwell",
+    name: "Adalaj Stepwell",
+    summary: "Another view of the stepwell in the village of Adalaj, Gujarat.",
+    history: "Built in 1498, it served as a resting place for travelers and pilgrims.",
+    architecture: "The stepwell has a unique octagonal structure at the top.",
+    funFacts: "The temperature inside the stepwell is said to be about 5 degrees lower than outside.",
+    location: { lat: 23.1673, lng: 72.5796 },
+    modelPath: "/models/adalaj_stepwell-v1.glb",
+    image: findImage("monument-adalaj-stepwell"),
+    multilingual: { hi: { name: "अडलाज बावड़ी", summary: "अडलाज, गुजरात के गाँव में बावड़ी का एक और दृश्य।", history: "1498 में निर्मित, यह यात्रियों और तीर्थयात्रियों के लिए एक विश्राम स्थल के रूप में कार्य करता था।", architecture: "बावड़ी के शीर्ष पर एक अद्वितीय अष्टकोणीय संरचना है।", funFacts: "कहा जाता है कि बावड़ी के अंदर का तापमान बाहर की तुलना में लगभग 5 डिग्री कम है।" } },
+  },
+  {
+    id: "bada-bagh-cenotaph",
+    name: "Bada Bagh Cenotaph",
+    summary: "A garden complex with cenotaphs of the Maharajas of Jaisalmer state in Rajasthan.",
+    history: "The first cenotaph was built for Jai Singh II in the 16th century.",
+    architecture: "The cenotaphs are made of yellow sandstone and have intricately carved chhatris (domes).",
+    funFacts: "Bada Bagh means 'Big Garden' in Hindi.",
+    location: { lat: 26.9458, lng: 70.8943 },
+    modelPath: "/models/bada_bagh_cenotaph-v1.glb",
+    image: findImage("monument-bada-bagh-cenotaph"),
+    multilingual: { hi: { name: "बड़ा बाग सेनोटाफ", summary: "राजस्थान में जैसलमेर राज्य के महाराजाओं के सेनोटाफ के साथ एक उद्यान परिसर।", history: "पहला सेनोटाफ 16वीं शताब्दी में जय सिंह द्वितीय के लिए बनाया गया था।", architecture: "सेनोटाफ पीले बलुआ पत्थर से बने हैं और इनमें जटिल रूप से नक्काशीदार छतरियां (गुंबद) हैं।", funFacts: "बड़ा बाग का अर्थ हिंदी में 'बड़ा बगीचा' है।" } },
+  },
+  {
+    id: "ellora-caves",
+    name: "Ellora Caves",
+    summary: "A UNESCO World Heritage Site located in the Aurangabad district of Maharashtra, India.",
+    history: "It is one of the largest rock-cut monastery-temple cave complexes in the world, featuring Hindu, Buddhist and Jain monuments, and artwork, dating from the 600–1000 CE period.",
+    architecture: "The Kailasa temple (cave 16) is the largest single monolithic rock excavation in the world.",
+    funFacts: "There are over 100 caves at the site, all excavated from the basalt cliffs in the Charanandri Hills, 34 of which are open to public.",
+    location: { lat: 20.0256, lng: 75.1780 },
+    modelPath: "/models/ellora_caves__india-v1.glb",
+    image: findImage("monument-ellora-caves"),
+    multilingual: { hi: { name: "एलोरा गुफाएं", summary: "महाराष्ट्र, भारत के औरंगाबाद जिले में स्थित एक यूनेस्को विश्व धरोहर स्थल।", history: "यह दुनिया के सबसे बड़े रॉक-कट मठ-मंदिर गुफा परिसरों में से एक है, जिसमें 600-1000 ईस्वी काल के हिंदू, बौद्ध और जैन स्मारक और कलाकृतियां हैं।", architecture: "कैलाश मंदिर (गुफा 16) दुनिया में सबसे बड़ी एकल अखंड रॉक खुदाई है।", funFacts: "इस स्थल पर 100 से अधिक गुफाएं हैं, सभी चरणानंद्री पहाड़ियों में बेसाल्ट चट्टानों से खोदी गई हैं, जिनमें से 34 जनता के लिए खुली हैं।" } },
+  },
+  {
+    id: "humayans-tomb",
+    name: "Humayun's Tomb",
+    summary: "The tomb of the Mughal Emperor Humayun in Delhi, India.",
+    history: "The tomb was commissioned by Humayun's first wife and chief consort, Empress Bega Begum, in 1558, and designed by Mirak Mirza Ghiyas and his son, Sayyid Muhammad, Persian architects chosen by her.",
+    architecture: "It was the first garden-tomb on the Indian subcontinent, and is located in Nizamuddin East, Delhi, India, close to the Dina-panah Citadel, also known as Purana Qila.",
+    funFacts: "It was the first structure to use red sandstone at such a scale.",
+    location: { lat: 28.5933, lng: 77.2507 },
+    modelPath: "/models/humayans_tomb_delhi_india-v1.glb",
+    image: findImage("monument-humayans-tomb"),
+    multilingual: { hi: { name: "हुमायूँ का मकबरा", summary: "दिल्ली, भारत में मुगल सम्राट हुमायूँ का मकबरा।", history: "मकबरा हुमायूँ की पहली पत्नी और मुख्य पत्नी, महारानी बेगा बेगम द्वारा 1558 में बनवाया गया था, और उनके द्वारा चुने गए फारसी वास्तुकारों, मीरक मिर्जा गियास और उनके बेटे, सैय्यद मुहम्मद द्वारा डिजाइन किया गया था।", architecture: "यह भारतीय उपमहाद्वीप पर पहला उद्यान-मकबरा था, और यह निजामुद्दीन पूर्व, दिल्ली, भारत में स्थित है, जो दीना-पनाह गढ़ के करीब है, जिसे पुराना किला भी कहा जाता है।", funFacts: "यह इस पैमाने पर लाल बलुआ पत्थर का उपयोग करने वाली पहली संरचना थी।" } },
+  },
+  {
+    id: "qutub-minar",
+    name: "Qutub Minar",
+    summary: "A minaret and 'victory tower' that forms part of the Qutb complex, a UNESCO World Heritage Site in the Mehrauli area of Delhi, India.",
+    history: "Its construction was started in 1192 by Qutb-ud-din Aibak, founder of the Delhi Sultanate.",
+    architecture: "The tower is 73 metres (239.5 feet) tall, and has five tapering storeys.",
+    funFacts: "The Iron Pillar in the courtyard has not rusted after more than 1,600 years.",
+    location: { lat: 28.5245, lng: 77.1855 },
+    modelPath: "/models/qutubminar-v1.glb",
+    image: findImage("monument-qutub-minar"),
+    multilingual: { hi: { name: "कुतुब मीनार", summary: "दिल्ली, भारत के महरौली क्षेत्र में कुतुब परिसर का हिस्सा बनने वाली एक मीनार और 'विजय टॉवर', जो यूनेस्को की विश्व धरोहर स्थल है।", history: "इसका निर्माण 1192 में दिल्ली सल्तनत के संस्थापक कुतुब-उद-दीन ऐबक द्वारा शुरू किया गया था।", architecture: "टॉवर 73 मीटर (239.5 फीट) लंबा है, और इसमें पांच पतली मंजिलें हैं।", funFacts: "आंगन में लोहे का स्तंभ 1,600 से अधिक वर्षों के बाद भी जंग नहीं लगा है।" } },
+  }
+];
