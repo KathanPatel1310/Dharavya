@@ -39,10 +39,10 @@ export default function AppSidebar() {
 
   return (
     <>
-      <Sidebar>
-        <SidebarHeader>
+      <Sidebar className="animate-slide-in-left">
+        <SidebarHeader className="animate-fade-in">
           <div className="flex items-center gap-2">
-            <AppLogo className="w-8 h-8 text-primary" />
+            <AppLogo className="w-8 h-8 text-primary transition-transform duration-300 hover:scale-110" />
             <span className="text-lg font-semibold font-headline">
               Dharavya
             </span>
@@ -50,61 +50,65 @@ export default function AppSidebar() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="animate-slide-in-left" style={{animationDelay: '50ms'}}>
               <SidebarMenuButton
                 asChild
                 isActive={pathname === "/"}
                 tooltip={{ children: "Home" }}
+                className="active-press"
               >
                 <Link href="/">
-                  <Home />
+                  <Home className="transition-transform duration-200 group-hover:scale-110" />
                   <span>Home</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="animate-slide-in-left" style={{animationDelay: '100ms'}}>
               <SidebarMenuButton
                 asChild
                 isActive={pathname.startsWith("/explore") || pathname.startsWith("/monuments")}
                 tooltip={{ children: "Explore" }}
+                className="active-press"
               >
                 <Link href="/explore">
-                  <Map />
+                  <Map className="transition-transform duration-200 group-hover:scale-110" />
                   <span>Explore</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="animate-slide-in-left" style={{animationDelay: '150ms'}}>
               <SidebarMenuButton
                 asChild
                 isActive={pathname === "/game"}
                 tooltip={{ children: "Game" }}
+                className="active-press"
               >
                 <Link href="/game">
-                  <Swords />
+                  <Swords className="transition-transform duration-200 group-hover:scale-110" />
                   <span>Game</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem>
+            <SidebarMenuItem className="animate-slide-in-left" style={{animationDelay: '200ms'}}>
               <SidebarMenuButton
                 asChild
                 isActive={pathname === "/trip-planner"}
                 tooltip={{ children: "Trip Planner" }}
+                className="active-press"
               >
                 <Link href="/trip-planner">
-                  <Briefcase />
+                  <Briefcase className="transition-transform duration-200 group-hover:scale-110" />
                   <span>Trip Planner</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter className="space-y-2">
+        <SidebarFooter className="space-y-2 animate-fade-in" style={{animationDelay: '250ms'}}>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => setHelpOpen(true)} tooltip={{children: "Help"}}>
-                <Bot />
+              <SidebarMenuButton onClick={() => setHelpOpen(true)} tooltip={{children: "Help"}} className="active-press">
+                <Bot className="transition-transform duration-200 group-hover:scale-110" />
                 <span>AI Guide</span>
               </SidebarMenuButton>
             </SidebarMenuItem>

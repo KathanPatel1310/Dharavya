@@ -17,28 +17,30 @@ type MonumentCardProps = {
 
 export default function MonumentCard({ monument }: MonumentCardProps) {
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <CardHeader className="p-0">
-        <div className="relative aspect-video">
+    <Card className="group flex flex-col overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:scale-[1.02] active-press animate-scale-in">
+      <CardHeader className="p-0 overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
           <Image
             src={monument.image.url}
             alt={`Image of ${monument.name}`}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-700 group-hover:scale-110"
             data-ai-hint={monument.image.hint}
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
       </CardHeader>
       <CardContent className="flex flex-col flex-grow p-4">
-        <CardTitle className="font-headline text-xl mb-2">
+        <CardTitle className="font-headline text-xl mb-2 transition-colors duration-300 group-hover:text-primary">
           {monument.name}
         </CardTitle>
-        <CardDescription className="flex-grow">
+        <CardDescription className="flex-grow transition-all duration-300">
           {monument.summary}
         </CardDescription>
-        <Button asChild variant="link" className="self-end p-0 mt-4">
-          <Link href={`/monuments/${monument.id}`}>
-            Explore <ArrowRight className="ml-2 h-4 w-4" />
+        <Button asChild variant="link" className="self-end p-0 mt-4 group/btn transition-all duration-300 hover:gap-3">
+          <Link href={`/monuments/${monument.id}`} className="flex items-center gap-2">
+            <span>Explore</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
           </Link>
         </Button>
       </CardContent>

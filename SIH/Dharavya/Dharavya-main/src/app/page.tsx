@@ -1,6 +1,7 @@
 import AppLayout from "@/components/layout/app-layout";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
@@ -22,9 +23,12 @@ export default function Home() {
               <Button
                 asChild
                 size="lg"
-                className="hover-lift tap-lg text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-lg shadow-primary/10"
+                className="group hover-lift active-press tap-lg text-base md:text-lg px-6 md:px-8 py-5 md:py-6 shadow-lg shadow-primary/10 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 hover:scale-105"
               >
-                <Link href="/explore">Start Your Journey</Link>
+                <Link href="/explore" className="flex items-center gap-2">
+                  <span>Start Your Journey</span>
+                  <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 opacity-0 group-hover:opacity-100" />
+                </Link>
               </Button>
             </div>
           </div>
